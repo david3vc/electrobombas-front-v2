@@ -20,8 +20,10 @@ import {
 import {
     type PozoRequest,
     pozoRequestSchema,
-    ubicacionesPlaceholder,
 } from '../data/schema'
+import { useState } from 'react'
+import { TablaComunFilter } from '@/lib/tabla-comun-schema'
+import { useTablaComunFindAllByIds } from '@/lib/use-tabla-comun'
 
 type PozoFormProps = {
     defaultValues?: PozoRequest
@@ -52,10 +54,20 @@ export function PozoForm({
     onCancel,
     isPending,
 }: PozoFormProps) {
+    const [searchFilterTipoMantenimiento] = useState<TablaComunFilter>({
+            idTabla: 1,
+            idFila: null,
+            codigo: null,
+        })
+
     const form = useForm<PozoRequest>({
         resolver: zodResolver(pozoRequestSchema),
         defaultValues: defaultValues ?? emptyValues,
     })
+
+    const { data: ubicacionData } = useTablaComunFindAllByIds(
+            searchFilterTipoMantenimiento
+        )
 
     return (
         <Form {...form}>
@@ -100,7 +112,7 @@ export function PozoForm({
                                             </SelectTrigger>
                                         </FormControl>
                                         <SelectContent>
-                                            {ubicacionesPlaceholder.map((u) => (
+                                            {ubicacionData?.map((u) => (
                                                 <SelectItem
                                                     key={u.id}
                                                     value={String(u.id)}

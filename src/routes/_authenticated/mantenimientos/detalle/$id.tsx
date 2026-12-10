@@ -6,7 +6,3 @@ export const Route = createFileRoute(
 )({
   component: DetalleMantenimiento,
 })
-
-function RouteComponent() {
-  return <div>Hello "/_authenticated/mantenimientos/detalle/$id"!</div>
-}

@@ -4,6 +4,7 @@ import { Eye, Pencil, RotateCcw, Trash2 } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { type PozoResponse } from './schema'
+import { cn } from '@/lib/utils'
 
 export const pozosColumns: ColumnDef<PozoResponse>[] = [
     {
@@ -59,20 +60,25 @@ export const pozosColumns: ColumnDef<PozoResponse>[] = [
         header: 'Ubicación',
     },
     {
-        accessorKey: 'ne',
-        header: 'N.E.',
+        accessorKey: 'diametro',
+        header: 'Diámetro',
     },
     {
         id: 'recordState',
         header: 'Estado',
-        cell: ({ row }) => (
-            <Badge
-                variant={
-                    row.original.recordState?.value ? 'default' : 'destructive'
-                }
-            >
-                {row.original.recordState?.label}
-            </Badge>
-        ),
+        cell: ({ row }) => {
+            const { estado } = row.original
+            const badgeColor = estado ? 'bg-teal-100/30 text-teal-900 dark:text-teal-200 border-teal-200' : 'bg-neutral-300/40 border-neutral-300';
+            return (
+                <div className='flex space-x-2'>
+                    <Badge
+                        variant='outline'
+                        className={cn('capitalize', badgeColor)}
+                    >
+                        {row.original.recordState?.label}
+                    </Badge>
+                </div>
+            )
+        },
     },
 ]

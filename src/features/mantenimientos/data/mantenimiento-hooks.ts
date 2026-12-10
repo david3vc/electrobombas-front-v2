@@ -102,11 +102,11 @@ export const useMantenimientoDeleteById = () => {
     const queryClient = useQueryClient()
     return useMutation({
         mutationFn: (id: number) => mantenimientoService.deleteById(id),
-        onSuccess: () => {
+        onSuccess: (mantenimiento) => {
             void queryClient.invalidateQueries({
                 queryKey: mantenimientoKeys.all,
             })
-            toast.success('Mantenimiento eliminado correctamente.')
+            toast.success(mantenimiento.estado ? 'Mantenimiento restaurado correctamente.' : 'Mantenimiento eliminado correctamente.')
         },
     })
 }

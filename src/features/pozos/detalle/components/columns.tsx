@@ -1,7 +1,6 @@
-import { Link } from '@tanstack/react-router'
 import dayjs from 'dayjs'
 import { type ColumnDef } from '@tanstack/react-table'
-import { Eye, Pencil, RotateCcw, Trash2 } from 'lucide-react'
+import { Eye } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
@@ -11,7 +10,7 @@ export const mantenimientosColumns: ColumnDef<MantenimientoResponse>[] = [
     {
         id: 'acciones',
         header: () => <span className='block text-center'>Acciones</span>,
-        cell: ({ row }) => (
+        cell: () => (
             <div className='flex items-center justify-center gap-1'>
                 <Button
                     variant='secondary'

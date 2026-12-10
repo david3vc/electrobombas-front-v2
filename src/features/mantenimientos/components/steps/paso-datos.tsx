@@ -1,6 +1,5 @@
-import { useEffect, useState } from 'react'
-import dayjs from 'dayjs'
-import { UseFormReturn, Control } from 'react-hook-form'
+import { useState } from 'react'
+import { Control } from 'react-hook-form'
 import { TablaComunFilter } from '@/lib/tabla-comun-schema'
 import { useTablaComunFindAllByIds } from '@/lib/use-tabla-comun'
 import {
@@ -19,7 +18,7 @@ import {
     SelectValue,
 } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
-import { EditarMantenimientoDatos, MantenimientoBaseDatos, MantenimientoResponse, NuevoMantenimientoDatos, nuevoMantenimientoSchemaDatosDefaults } from '../../data/schema'
+import { MantenimientoBaseDatos, MantenimientoResponse } from '../../data/schema'
 
 // interface PasoDatosProps {
 //     mantenimiento?: MantenimientoResponse,
@@ -39,7 +38,7 @@ interface PasoDatosProps {
  * Es el patrón estándar de React Hook Form para formularios
  * multi-paso: un solo form, cada paso renderiza su pedazo.
  */
-export function PasoDatos({ mantenimiento, control}:PasoDatosProps) {
+export function PasoDatos({ control}:PasoDatosProps) {
     const [searchFilterTipoMantenimiento] = useState<TablaComunFilter>({
         idTabla: 2,
         idFila: null,
@@ -50,32 +49,6 @@ export function PasoDatos({ mantenimiento, control}:PasoDatosProps) {
     const { data: tipoMantenimientoData } = useTablaComunFindAllByIds(
         searchFilterTipoMantenimiento
     );
-
-    // useEffect(() => {
-    //     if (!mantenimiento) return
-    //     // console.log('mantenimiento', mantenimiento)
-    //     datosForm.reset({
-    //         // ...datosForm.getValues(),
-    //         ...nuevoMantenimientoSchemaDatosDefaults,
-    //         idPozo: mantenimiento.idPozo,
-    //         idTipoMantenimiento: mantenimiento.idTipoMantenimiento ?? 0,
-    //         fecha: dayjs(mantenimiento.fecha).format('YYYY-MM-DD'),
-    //         horaInicio: mantenimiento.horaInicio ?? '',
-    //         horaFin: mantenimiento.horaFin,
-    //         observaciones: mantenimiento.observaciones,
-    //         medicionMantenimientoSave: {
-    //             ...nuevoMantenimientoSchemaDatosDefaults.medicionMantenimientoSave,
-    //             nivelEstatico: mantenimiento.medicionMantenimiento?.nivelEstatico,
-    //             profundidad: mantenimiento.medicionMantenimiento?.profundidad,
-    //             cantidadTubos: mantenimiento.medicionMantenimiento?.cantidadTubos,
-    //             diametroTubo: mantenimiento.medicionMantenimiento?.diametroTubo,
-    //             numeroImpulsores: mantenimiento.medicionMantenimiento?.numeroImpulsores,
-    //             amperaje: mantenimiento.medicionMantenimiento?.amperaje,
-    //             voltaje: mantenimiento.medicionMantenimiento?.voltaje,
-    //             caudalLps: mantenimiento.medicionMantenimiento?.caudalLps,
-    //         }
-    //     })
-    // }, [mantenimiento, datosForm])
 
     return (
         <>

@@ -1,10 +1,10 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Search, X } from 'lucide-react'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'
-import { MantenimientoTrabajadorRequest, trabajadoresPlaceholder } from '@/features/trabajadores/data/schema'
-import { UseFormReturn, UseFormSetValue  } from 'react-hook-form'
-import { MantenimientoBaseDatos, NuevoMantenimientoDatos } from '../../data/schema'
+import { MantenimientoTrabajadorRequest } from '@/features/trabajadores/data/schema'
+import { UseFormSetValue  } from 'react-hook-form'
+import { MantenimientoBaseDatos } from '../../data/schema'
 import { TablaComunFilter } from '@/lib/tabla-comun-schema'
 import { useTablaComunFindAllByIds } from '@/lib/use-tabla-comun'
 
@@ -37,18 +37,18 @@ export function PasoPersonal({ trabajadorIds, onChange, setValue }: PasoPersonal
     // Hooks
     const { data: trabajadoresData } = useTablaComunFindAllByIds(searchFilterTrabajadores)
 
-    const trabajadoresActivos = useMemo(
-        () => trabajadoresPlaceholder.filter((t) => t.estado),
-        []
-    )
+    // const trabajadoresActivos = useMemo(
+    //     () => trabajadoresPlaceholder.filter((t) => t.estado),
+    //     []
+    // )
 
-    const filtrados = useMemo(() => {
-        const q = query.trim().toLowerCase()
-        if (!q) return trabajadoresActivos
-        return trabajadoresActivos.filter((t) =>
-            t.nombreCompleto?.toLowerCase().includes(q)
-        )
-    }, [trabajadoresActivos, query])
+    // const filtrados = useMemo(() => {
+    //     const q = query.trim().toLowerCase()
+    //     if (!q) return trabajadoresActivos
+    //     return trabajadoresActivos.filter((t) =>
+    //         t.nombreCompleto?.toLowerCase().includes(q)
+    //     )
+    // }, [trabajadoresActivos, query])
 
     const seleccionados = trabajadoresData?.filter((t) =>
         trabajadorIds.includes(t.id)

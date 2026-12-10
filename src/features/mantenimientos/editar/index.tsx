@@ -2,9 +2,9 @@ import { useWizard } from "@/components/wizard/use-wizard";
 import { mantenimientoWizardSteps } from "../nuevo/wizard-steps";
 import { useEffect, useState } from "react";
 import dayjs from 'dayjs'
-import { useForm, UseFormReturn, Control, UseFormWatch, UseFormSetValue } from "react-hook-form";
+import { useForm, Control, UseFormWatch, UseFormSetValue } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { EditarMantenimientoDatos, editarMantenimientoSchema, editarMantenimientoSchemaDatosDefaults, MantenimientoBaseDatos, nuevoMantenimientoSchema } from "../data/schema";
+import { editarMantenimientoSchema, editarMantenimientoSchemaDatosDefaults, MantenimientoBaseDatos } from "../data/schema";
 import { Header } from "@/components/layout/header";
 import { Search } from "@/components/search";
 import { ThemeSwitch } from "@/components/theme-switch";

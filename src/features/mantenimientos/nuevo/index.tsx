@@ -13,21 +13,15 @@ import { useWizard } from '@/components/wizard/use-wizard'
 import { WizardShell } from '@/components/wizard/wizard-shell'
 import { PasoDatos } from '../components/steps/paso-datos'
 import { PasoPozo } from '../components/steps/paso-pozo'
-import { CheckCircle2 } from 'lucide-react'
 import {
     MantenimientoBaseDatos,
-    mantenimientoDatosDefaults,
     nuevoMantenimientoSchema,
     nuevoMantenimientoSchemaDatosDefaults,
 } from '../data/schema'
 import { mantenimientoWizardSteps } from './wizard-steps'
-import { useMantenimientoCreate, useMantenimientoCreateCompleto } from '../data/mantenimiento-hooks'
-import { useMedicionMantenimientoCreate } from '../../medicion-mantenimientos/data/medicion-mantenimiento-hooks'
+import { useMantenimientoCreateCompleto } from '../data/mantenimiento-hooks'
 import { PasoCambioEquipo } from '../components/steps/paso-cambio-equipo'
 import { PasoPersonal } from '../components/steps/paso-personal'
-import { MantenimientoTrabajadorRequest } from '@/features/trabajadores/data/schema'
-import { useCambioEquipoCreate } from '@/features/cambio-equipo/data/cambio-equipo-hooks'
-import { useMantenimientoTrabajadorCreate, useMantenimientoTrabajadorCreateList } from '@/features/trabajadores/data/trabajadores-hooks'
 import { toast } from 'sonner'
 
 const stepCopy: Record<string, { title: string; description: string }> = {
@@ -80,12 +74,9 @@ export function NuevoMantenimiento() {
 
     // const { mutateAsync: mantenimientoCreate } = useMantenimientoCreate();
     // const mantenimientoCreate = useMantenimientoCreate();
-    const medicionMantenimientoCreate = useMedicionMantenimientoCreate();
-    const cambioEquipoCreate = useCambioEquipoCreate();
-    const trabajadorCreate = useMantenimientoTrabajadorCreateList();
     const { mutateAsync: mantenimientoCreate, isPending: isLoadingCrear } = useMantenimientoCreateCompleto();
     // const trabajadoresCreate = useMan
-    const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+    // const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
     const handleNext = async () => {
         if (isPozoStep && pozoId == null) return

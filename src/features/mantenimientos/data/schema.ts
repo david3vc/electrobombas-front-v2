@@ -3,8 +3,8 @@ import { recordStateSchema } from '@/lib/record-state-schema'
 import { tablaComunResponseSchema } from '@/lib/tabla-comun-response-schema'
 import { pozoResponseSchema } from '@/features/pozos/data/schema'
 import { medicionMantenimientoRequestDatosDefaults, medicionMantenimientoRequestSchema, medicionMantenimientoResponseSchema } from '@/features/medicion-mantenimientos/data/schema'
-import { cambioEquipoRequestDatosDefaults, cambioEquipoRequestSchema, cambioEquipoResponseSchema, mantenimientoEquipoSchema } from '@/features/cambio-equipo/data/schema'
-import { mantenimientoTrabajadorRequestDatosDefaults, mantenimientoTrabajadorRequestSchema, trabajadorResponseSchema } from '@/features/trabajadores/data/schema'
+import { cambioEquipoRequestDatosDefaults, cambioEquipoRequestSchema, cambioEquipoResponseSchema } from '@/features/cambio-equipo/data/schema'
+import { mantenimientoTrabajadorRequestSchema, trabajadorResponseSchema } from '@/features/trabajadores/data/schema'
 
 export const mantenimientoResponseSchema = z.object({
     id: z.number(),

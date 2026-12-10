@@ -1,9 +1,8 @@
 
 import { useEffect, useState } from 'react'
 // import { zodResolver } from '@hookform/resolvers/zod'
-import { useForm, UseFormReturn, UseFormSetValue, UseFormWatch, Control } from 'react-hook-form'
+import { UseFormSetValue, UseFormWatch, Control } from 'react-hook-form'
 import {
-    Form,
     FormControl,
     FormField,
     FormItem,
@@ -16,7 +15,7 @@ import { usePozoFindById } from '@/features/pozos/data/pozo-hooks'
 import { Textarea } from '@/components/ui/textarea'
 // import { MantenimientoEquipo, mantenimientoEquipoSchema } from '@/features/cambio-equipo/data/schema'
 // import { useCambioEquipoCreate } from '@/features/cambio-equipo/data/cambio-equipo-hooks'
-import { MantenimientoBaseDatos, MantenimientoResponse, NuevoMantenimientoDatos } from '../../data/schema'
+import { MantenimientoBaseDatos, MantenimientoResponse } from '../../data/schema'
 import { useTablaComunFindAllByIds } from '@/lib/use-tabla-comun'
 import { TablaComunFilter } from '@/lib/tabla-comun-schema'
 import { CODIGO_TIPO_EQUIPO_BOMBA, CODIGO_TIPO_EQUIPO_MOTOR } from '@/lib/constants'

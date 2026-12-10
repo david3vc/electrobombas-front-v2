@@ -16,7 +16,6 @@ import { Separator } from "@/components/ui/separator";
 import {
     ArrowLeft,
     Pencil,
-    MoreVertical,
     UserRound,
 } from "lucide-react";
 import { Link, useParams } from "@tanstack/react-router";
@@ -24,8 +23,8 @@ import dayjs from "dayjs";
 import {
     useMantenimientoFindByIdCompleto,
 } from "../data/mantenimiento-hooks";
-import { TablaComunFilter, TablaComunResponse } from "@/lib/tabla-comun-schema";
-import { MantenimientoTrabajadorResponse, TrabajadorResponse } from "@/features/trabajadores/data/schema";
+import { TablaComunFilter } from "@/lib/tabla-comun-schema";
+import { TrabajadorResponse } from "@/features/trabajadores/data/schema";
 import { CambioEquipoResponse } from "@/features/cambio-equipo/data/schema";
 import { PozoResponse } from "@/features/pozos/data/schema";
 import { CODIGO_TIPO_EQUIPO_BOMBA, CODIGO_TIPO_EQUIPO_MOTOR } from "@/lib/constants";

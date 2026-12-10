@@ -1,4 +1,4 @@
-import { ClipboardList, Ruler, Search, Users, Wrench } from 'lucide-react'
+import { ClipboardList, Search, Users, Wrench } from 'lucide-react'
 
 export const mantenimientoWizardSteps = [
     { id: 'pozo', title: 'Pozo', icon: <Search /> },

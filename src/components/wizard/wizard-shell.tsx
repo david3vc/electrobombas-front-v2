@@ -1,3 +1,4 @@
+
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
@@ -15,23 +16,12 @@ interface WizardShellProps {
     isLoading: boolean
     onBack: () => void
     onNext: () => void
-    /** Deshabilita "Siguiente" (ej. mientras el form del paso no es válido). */
     nextDisabled?: boolean
     nextLabel?: string
     children: React.ReactNode
     className?: string
 }
 
-/**
- * Cascarón visual reutilizable para cualquier wizard de pasos con
- * navegación lateral (mismo patrón que `features/settings`, pero con
- * estados done/active/locked en vez de navegación libre — ver
- * use-wizard.ts).
- *
- * El contenido de cada paso (los campos del formulario) se pasa como
- * `children` — este componente NO sabe nada de qué está adentro de
- * cada paso, solo arma el layout y los botones Anterior/Siguiente.
- */
 export function WizardShell({
     steps,
     statusOf,
@@ -48,40 +38,87 @@ export function WizardShell({
     children,
     className,
 }: WizardShellProps) {
+    const currentIndex = steps.findIndex(
+        (step) => statusOf(step.id) === 'active'
+    )
+
+    const progress = steps.length > 0
+        ? ((currentIndex + 1) / steps.length) * 100
+        : 0
+
     return (
-        <div className={cn('flex items-start gap-7', className)}>
+        <div
+            className={cn(
+                'flex min-w-0 flex-col items-stretch gap-5 md:flex-row md:items-start md:gap-7',
+                className
+            )}
+        >
+            {/* Navegación lateral: escritorio */}
             <WizardNav
                 steps={steps}
                 statusOf={statusOf}
                 onSelect={onSelectStep}
+                className="hidden md:flex"
             />
 
-            <div className='flex-1 border-s ps-7'>
-                <div className='mb-4'>
-                    <h2 className='text-base font-semibold'>{stepTitle}</h2>
+            {/* Contenido principal */}
+            <div className="min-w-0 flex-1 md:border-s md:ps-7">
+
+                {/* Progreso: móvil */}
+                <div className="mb-5 md:hidden">
+                    <div className="mb-2 flex items-center justify-between">
+                        <span className="text-sm font-medium">
+                            Paso {currentIndex + 1} de {steps.length}
+                        </span>
+                        <span className="text-xs text-muted-foreground">
+                            {Math.round(progress)}% completado
+                        </span>
+                    </div>
+
+                    <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
+                        <div
+                            className="h-full rounded-full bg-primary transition-all duration-300"
+                            style={{ width: `${progress}%` }}
+                        />
+                    </div>
+                </div>
+
+                {/* Título del paso */}
+                <div className="mb-4">
+                    <h2 className="text-base font-semibold">
+                        {stepTitle}
+                    </h2>
+
                     {stepDescription && (
-                        <p className='text-sm text-muted-foreground'>
+                        <p className="text-sm text-muted-foreground">
                             {stepDescription}
                         </p>
                     )}
                 </div>
 
-                <div className='max-w-2xl'>{children}</div>
+                {/* Formulario */}
+                <div className="w-full max-w-2xl">
+                    {children}
+                </div>
 
-                <div className='mt-6 flex max-w-2xl justify-between border-t pt-4'>
+                {/* Navegación inferior */}
+                <div className="mt-6 flex w-full max-w-2xl items-center justify-between gap-3 border-t pt-4">
                     <Button
-                        type='button'
-                        variant='outline'
+                        type="button"
+                        variant="outline"
                         onClick={onBack}
-                        disabled={isFirstStep}
+                        disabled={isFirstStep || isLoading}
+                        className="min-w-0 flex-1 sm:flex-none"
                     >
                         <ArrowLeft />
                         Anterior
                     </Button>
+
                     <Button
-                        type='button'
+                        type="button"
                         onClick={onNext}
                         disabled={nextDisabled || isLoading}
+                        className="min-w-0 flex-1 sm:flex-none"
                     >
                         {isLastStep ? (nextLabel ?? 'Guardar') : 'Siguiente'}
                         {!isLastStep && <ArrowRight />}

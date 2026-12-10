@@ -5,51 +5,102 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { type PozoResponse } from './schema'
 import { cn } from '@/lib/utils'
+import { PozoDeleteDialog } from '../components/pozo-delete-dialog'
+import { useState } from 'react'
+
+function PozoRowActions({ pozo }: { pozo: PozoResponse }) {
+    const [deleteOpen, setDeleteOpen] = useState(false)
+
+    return (
+        <div className='flex items-center justify-center gap-1'>
+            <Button
+                variant='ghost'
+                size='icon'
+                className='size-8'
+                title={pozo.estado ? 'Eliminar' : 'Restaurar'}
+                onClick={() => setDeleteOpen(true)}
+            >
+                {pozo.estado ? (
+                    <Trash2 className='size-4 text-destructive' />
+                ) : (
+                    <RotateCcw className='size-4' />
+                )}
+            </Button>
+            <Button variant='ghost' size='icon' className='size-8' asChild>
+                <Link
+                    to='/pozos/editar/$id'
+                    params={{ id: String(pozo.id) }}
+                    title='Editar'
+                >
+                    <Pencil className='size-4' />
+                </Link>
+            </Button>
+            <Button variant='ghost' size='icon' className='size-8' asChild>
+                <Link
+                    to='/pozos/detalle/$id'
+                    params={{ id: String(pozo.id) }}
+                    title='Detalle'
+                >
+                    <Eye className='size-4' />
+                </Link>
+            </Button>
+
+            <PozoDeleteDialog
+                pozo={pozo}
+                open={deleteOpen}
+                onOpenChange={setDeleteOpen}
+            />
+        </div>
+    )
+}
 
 export const pozosColumns: ColumnDef<PozoResponse>[] = [
     {
+        // id: 'acciones',
+        // header: () => <span className='block text-center'>Acciones</span>,
+        // cell: ({ row }) => (
+        //     <div className='flex items-center justify-center gap-1'>
+        //         <Button
+        //             variant='ghost'
+        //             size='icon'
+        //             className='size-8'
+        //             title={row.original.estado ? 'Eliminar' : 'Restaurar'}
+        //         >
+        //             {row.original.estado ? (
+        //                 <Trash2 className='size-4 text-destructive' />
+        //             ) : (
+        //                 <RotateCcw className='size-4' />
+        //             )}
+        //         </Button>
+        //         <Button variant='ghost' size='icon' className='size-8' asChild>
+        //             <Link
+        //                 to='/pozos/editar/$id'
+        //                 params={{ id: String(row.original.id) }}
+        //                 title='Editar'
+        //             >
+        //                 <Pencil className='size-4' />
+        //             </Link>
+        //         </Button>
+        //         <Button
+        //             variant='ghost'
+        //             size='icon'
+        //             className='size-8'
+        //             title='Detalle'
+        //         >
+        //             <Link
+        //                 to='/pozos/detalle/$id'
+        //                 params={{ id: String(row.original.id) }}
+        //                 title='Editar'
+        //             >
+        //                 <Eye className='size-4' />
+
+        //             </Link>
+        //         </Button>
+        //     </div>
+        // ),
         id: 'acciones',
         header: () => <span className='block text-center'>Acciones</span>,
-        cell: ({ row }) => (
-            <div className='flex items-center justify-center gap-1'>
-                <Button
-                    variant='ghost'
-                    size='icon'
-                    className='size-8'
-                    title={row.original.estado ? 'Eliminar' : 'Restaurar'}
-                >
-                    {row.original.estado ? (
-                        <Trash2 className='size-4 text-destructive' />
-                    ) : (
-                        <RotateCcw className='size-4' />
-                    )}
-                </Button>
-                <Button variant='ghost' size='icon' className='size-8' asChild>
-                    <Link
-                        to='/pozos/editar/$id'
-                        params={{ id: String(row.original.id) }}
-                        title='Editar'
-                    >
-                        <Pencil className='size-4' />
-                    </Link>
-                </Button>
-                <Button
-                    variant='ghost'
-                    size='icon'
-                    className='size-8'
-                    title='Detalle'
-                >
-                    <Link
-                        to='/pozos/detalle/$id'
-                        params={{ id: String(row.original.id) }}
-                        title='Editar'
-                    >
-                        <Eye className='size-4' />
-
-                    </Link>
-                </Button>
-            </div>
-        ),
+        cell: ({ row }) => <PozoRowActions pozo={row.original} />,
     },
     {
         accessorKey: 'numero',

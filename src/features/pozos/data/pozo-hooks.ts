@@ -55,9 +55,9 @@ export const usePozoDeleteById = () => {
     const queryClient = useQueryClient()
     return useMutation({
         mutationFn: (id: number) => pozoService.deleteById(id),
-        onSuccess: () => {
+        onSuccess: (pozo) => {
             void queryClient.invalidateQueries({ queryKey: pozoKeys.all })
-            toast.success('Pozo eliminado correctamente.')
+            toast.success(pozo.estado ? 'Pozo restaurado correctamente.' : 'Pozo eliminado correctamente.')
         },
     })
 }

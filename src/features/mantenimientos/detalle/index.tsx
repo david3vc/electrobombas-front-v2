@@ -30,6 +30,7 @@ import { PozoResponse } from "@/features/pozos/data/schema";
 import { CODIGO_TIPO_EQUIPO_BOMBA, CODIGO_TIPO_EQUIPO_MOTOR } from "@/lib/constants";
 import { useState } from "react";
 import { useTablaComunFindAllByIds } from "@/lib/use-tabla-comun";
+import { CardSkeleton, DetalleSkeleton } from "../components/skeletons";
 
 // Formatea valores evitando mostrar undefined o null.
 function formatValue(value: unknown, suffix = "") {
@@ -220,22 +221,24 @@ function CambiosEquipoSection({
         idFila: null,
         codigo: CODIGO_TIPO_EQUIPO_BOMBA,
     })
-    const { data: tipoEquipoMotorArray } = useTablaComunFindAllByIds(searchFilterTipoEquipoMotor)
-    const { data: tipoEquipoBombaArray } = useTablaComunFindAllByIds(searchFilterTipoEquipoBomba)
+    const { data: tipoEquipoMotorArray, isPending: isPendingMotor } = useTablaComunFindAllByIds(searchFilterTipoEquipoMotor)
+    const { data: tipoEquipoBombaArray, isPending: isPendingBomba } = useTablaComunFindAllByIds(searchFilterTipoEquipoBomba)
 
     const [tipoEquipoMotor] = tipoEquipoMotorArray ?? [];
     const [tipoEquipoBomba] = tipoEquipoBombaArray ?? [];
 
-    const motor = cambios.find((e) => e.idTipoEquipo === tipoEquipoMotor.id);
+    const motor = cambios.find((e) => e.idTipoEquipo === tipoEquipoMotor?.id);
 
     // const motor = cambios?.find(
     //     (x) => x.tipoEquipo?.descripcion?.toLowerCase() === "motor"
     // );
 
-    const bomba = cambios.find(e => e.idTipoEquipo === tipoEquipoBomba.id);
+    const bomba = cambios.find(e => e.idTipoEquipo === tipoEquipoBomba?.id);
     // const bomba = cambios?.find(
     //     (x) => x.tipoEquipo?.descripcion?.toLowerCase() === "bomba"
     // );
+
+    if (isPendingMotor || isPendingBomba) return <CardSkeleton />;
 
     return (
         <Card>
@@ -315,7 +318,7 @@ export function DetalleMantenimiento() {
         from: "/_authenticated/mantenimientos/detalle/$id",
     });
 
-    const { data: mantenimientoData } =
+    const { data: mantenimientoData, isPending, isError } =
         useMantenimientoFindByIdCompleto(Number(id));
 
     const mantenimiento = mantenimientoData;
@@ -339,6 +342,13 @@ export function DetalleMantenimiento() {
             </Header>
 
             <Main>
+                {isPending ? (
+                    <DetalleSkeleton />
+                ) : isError ? (
+                    <p className="text-sm text-destructive">
+                        No se pudo cargar el mantenimiento.
+                    </p>
+                ) : (<>
                 {/* Encabezado */}
                 <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
                     <div className="space-y-2">
@@ -437,6 +447,7 @@ export function DetalleMantenimiento() {
                         </p>
                     </CardContent>
                 </Card>
+                </>)}
             </Main>
         </>
     );

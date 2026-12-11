@@ -17,7 +17,7 @@ import {
 import { DataTablePagination, DataTableToolbar } from '@/components/data-table'
 import { useMantenimientoPaginatedSearch } from '../data/mantenimiento-hooks'
 import { mantenimientosColumns as columns } from './columns'
-import { useEffect } from 'react'
+import { TableSkeletonRows } from './skeletons'
 // import { usePozoPaginatedSearch } from '../data/pozo-hooks'
 
 type MantenimientoTableProps = {
@@ -63,17 +63,11 @@ export function MantenimientoTable({ search, navigate }: MantenimientoTableProps
         ],
     })
 
-    const { data, isFetching } = useMantenimientoPaginatedSearch({
+    const { data, isPending } = useMantenimientoPaginatedSearch({
         page: pagination.pageIndex + 1,
         perPage: pagination.pageSize,
         filter: buildFilter(columnFilters),
     })
-
-    useEffect(()=>{
-        if(isFetching){
-            console.log(data)
-        }
-    },[isFetching])
 
     // eslint-disable-next-line react-hooks/incompatible-library
     const table = useReactTable({
@@ -115,15 +109,11 @@ export function MantenimientoTable({ search, navigate }: MantenimientoTableProps
                         ))}
                     </TableHeader>
                     <TableBody>
-                        {isFetching ? (
-                            <TableRow>
-                                <TableCell
-                                    colSpan={columns.length}
-                                    className='h-24 text-center'
-                                >
-                                    Cargando...
-                                </TableCell>
-                            </TableRow>
+                        {isPending ? (
+                            <TableSkeletonRows
+                                columns={table.getVisibleLeafColumns().length}
+                                rows={pagination.pageSize}
+                            />
                         ) : table.getRowModel().rows?.length ? (
                             table.getRowModel().rows.map((row) => (
                                 <TableRow key={row.id}>

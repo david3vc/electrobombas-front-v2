@@ -21,6 +21,7 @@ import { PasoPersonal } from "../components/steps/paso-personal";
 import { useParams } from "@tanstack/react-router";
 import { useMantenimientoFindByIdCompleto, useMantenimientoUpdateCompleto } from "../data/mantenimiento-hooks";
 import { PozoInfo } from "../components/steps/pozo-info";
+import { EditarSkeleton } from "../components/skeletons";
 import { toast } from "sonner";
 
 const stepCopy: Record<string, { title: string; description: string }> = {
@@ -62,8 +63,8 @@ export function EditarMantenimiento() {
 
     const [pozoId, setPozoId] = useState<number | null>(null)
     const [trabajadorIds, setTrabajadorIds] = useState<number[]>([])
-    const { isSuccess, isLoading, isFetching, isError, error, data: mantanimientoData } = useMantenimientoFindByIdCompleto(Number(id));
-    const { mutateAsync: mantenimientoUpdate, isPending } = useMantenimientoUpdateCompleto();
+    const { isPending, isSuccess, isLoading, isFetching, isError, error, data: mantanimientoData } = useMantenimientoFindByIdCompleto(Number(id));
+    const { mutateAsync: mantenimientoUpdate, isPending: isPendingUpdate } = useMantenimientoUpdateCompleto();
 
     useEffect(() => {
         console.log({
@@ -227,10 +228,6 @@ export function EditarMantenimiento() {
         wizard.goNext()
     }
 
-    useEffect(() => {
-    console.log('isPending:', isPending);
-}, [isPending]);
-
     return (<>
         <Header fixed>
             <Search className='me-auto' />
@@ -245,6 +242,13 @@ export function EditarMantenimiento() {
             </h1>
             <Separator className='my-4 lg:my-6' />
 
+            {isPending ? (
+                <EditarSkeleton />
+            ) : isError ? (
+                <p className='text-sm text-destructive'>
+                    No se pudo cargar el mantenimiento.
+                </p>
+            ) : (
             <Form {...datosForm}>
                 <WizardShell
                     steps={mantenimientoWizardSteps.map((s) => ({ ...s }))}
@@ -254,7 +258,7 @@ export function EditarMantenimiento() {
                     stepDescription={copy.description}
                     isFirstStep={wizard.isFirstStep}
                     isLastStep={wizard.isLastStep}
-                    isLoading={isPending}
+                    isLoading={isPendingUpdate}
                     onBack={wizard.goBack}
                     onNext={handleNext}
                     nextDisabled={isPozoStep && pozoId == null}
@@ -287,6 +291,7 @@ export function EditarMantenimiento() {
                     )}
                 </WizardShell>
             </Form>
+            )}
         </Main>
     </>)
 }

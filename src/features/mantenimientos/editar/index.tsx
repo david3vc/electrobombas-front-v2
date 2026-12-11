@@ -63,7 +63,7 @@ export function EditarMantenimiento() {
     const [pozoId, setPozoId] = useState<number | null>(null)
     const [trabajadorIds, setTrabajadorIds] = useState<number[]>([])
     const { isSuccess, isLoading, isFetching, isError, error, data: mantanimientoData } = useMantenimientoFindByIdCompleto(Number(id));
-    const { mutateAsync: mantenimientoUpdate } = useMantenimientoUpdateCompleto();
+    const { mutateAsync: mantenimientoUpdate, isPending } = useMantenimientoUpdateCompleto();
 
     useEffect(() => {
         console.log({
@@ -227,6 +227,10 @@ export function EditarMantenimiento() {
         wizard.goNext()
     }
 
+    useEffect(() => {
+    console.log('isPending:', isPending);
+}, [isPending]);
+
     return (<>
         <Header fixed>
             <Search className='me-auto' />
@@ -250,7 +254,7 @@ export function EditarMantenimiento() {
                     stepDescription={copy.description}
                     isFirstStep={wizard.isFirstStep}
                     isLastStep={wizard.isLastStep}
-                    isLoading={false}
+                    isLoading={isPending}
                     onBack={wizard.goBack}
                     onNext={handleNext}
                     nextDisabled={isPozoStep && pozoId == null}

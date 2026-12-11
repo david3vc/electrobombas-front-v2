@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useNavigate } from '@tanstack/react-router'
 import { toast } from 'sonner'
 import { PaginationRequest } from '@/lib/pagination-schema'
 import { mantenimientoService } from './mantenimiento-service'
@@ -48,7 +49,9 @@ export const useMantenimientoCreate = () => {
 }
 
 export const useMantenimientoCreateCompleto = () => {
-    const queryClient = useQueryClient()
+    const queryClient = useQueryClient();
+    const navigate = useNavigate();
+
     return useMutation({
         mutationFn: (mantenimiento: MantenimientoRequest) =>
             mantenimientoService.createCompleto(mantenimiento),
@@ -57,6 +60,7 @@ export const useMantenimientoCreateCompleto = () => {
                 queryKey: mantenimientoKeys.all,
             })
             // toast.success('Mantenimiento guardado correctamente.')
+            navigate({ to: '/mantenimientos' })
         },
     })
 }
@@ -81,7 +85,9 @@ export const useMantenimientoUpdate = () => {
 }
 
 export const useMantenimientoUpdateCompleto = () => {
-    const queryClient = useQueryClient()
+    const queryClient = useQueryClient();
+    const navigate = useNavigate();
+
     return useMutation({
         mutationFn: ({
             id,
@@ -94,6 +100,7 @@ export const useMantenimientoUpdateCompleto = () => {
             void queryClient.invalidateQueries({
                 queryKey: mantenimientoKeys.all,
             })
+            navigate({ to: '/mantenimientos' })
         },
     })
 }

@@ -120,7 +120,13 @@ export function WizardShell({
                         disabled={nextDisabled || isLoading}
                         className="min-w-0 flex-1 sm:flex-none"
                     >
-                        {isLastStep ? (nextLabel ?? 'Guardar') : 'Siguiente'}
+                        {isLoading
+                            ? 'Guardando...'
+                            : isLastStep
+                                ? (nextLabel ?? 'Guardar')
+                                : 'Siguiente'
+                        }
+
                         {!isLastStep && <ArrowRight />}
                     </Button>
                 </div>

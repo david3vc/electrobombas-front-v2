@@ -84,8 +84,8 @@ export function PasoCambioEquipo({ pozoId, control, watch, setValue, setIdCambio
         console.log(tipoEquipoBombaArray, tipoEquipoBomba)
         if (!pozo) return
         console.log(cambioMotor, cambioBomba)
-        if (cambioMotor) setValue('cambioEquipoMotorSave.idTipoEquipo', tipoEquipoMotor.id)
-        if (cambioBomba) setValue('cambioEquipoBombaSave.idTipoEquipo', tipoEquipoBomba.id)
+        if (cambioMotor && tipoEquipoMotor) setValue('cambioEquipoMotorSave.idTipoEquipo', tipoEquipoMotor.id)
+        if (cambioBomba && tipoEquipoBomba) setValue('cambioEquipoBombaSave.idTipoEquipo', tipoEquipoBomba.id)
         setValue('cambioEquipoMotorSave.motorMarcaActualAnterior', pozo.marca)
         setValue('cambioEquipoMotorSave.serieAnterior', pozo.serieMotorActual)
         setValue('cambioEquipoMotorSave.hpAnterior', pozo.hpActual)
@@ -93,7 +93,7 @@ export function PasoCambioEquipo({ pozoId, control, watch, setValue, setIdCambio
         // El pozo no trackea marca/HP/RPM de la bomba por separado
         // (solo su serie) — ver features/pozos/data/schema.ts.
         setValue('cambioEquipoBombaSave.serieAnterior', pozo.serieBombaActual)
-    }, [pozo, setValue, cambioMotor, cambioBomba])
+    }, [pozo, setValue, cambioMotor, cambioBomba, tipoEquipoMotor, tipoEquipoBomba])
 
     // const { mutateAsync: cambioEquipoCreate } = useCambioEquipoCreate();
 
